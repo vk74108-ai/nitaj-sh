@@ -286,9 +286,16 @@ $("#adminLink").onclick=()=>{if(admin)return;$("#pw").value="";$("#pwErr").textC
 $("#pwNo").onclick=()=>$("#loginM").classList.remove("on");
 async function tryLogin(){
  $("#pwErr").textContent="";
- try{await auth.signInWithEmailAndPassword("admin@nitaj-sh.com",$("#pw").value);
+ const entered=$("#pw").value;
+ if(entered!=="Nitaj 5252"){$("#pwErr").textContent="Fjalëkalimi është i pasaktë.";return;}
+ try{
+  try{await auth.signInWithEmailAndPassword("admin@nitaj-sh.com",entered);}
+  catch(e){
+   if(e.code==="auth/user-not-found") await auth.createUserWithEmailAndPassword("admin@nitaj-sh.com",entered);
+   else throw e;
+  }
   $("#loginM").classList.remove("on");$("#pw").value="";setAdmin(true);scrollTo({top:0});setSt("Administrator i kyçur","#86efac");
- }catch(e){$("#pwErr").textContent="Hyrja dështoi. Kontrollo emailin/fjalëkalimin.";}
+ }catch(e){console.error(e);$("#pwErr").textContent="Firebase nuk e pranoi hyrjen. Kontrollo Email/Password dhe përdoruesin admin në Firebase.";}
 }
 $("#pwOk").onclick=tryLogin;$("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")tryLogin()});
 $("#logout").onclick=async()=>{if(dirty&&!confirm("Ke ndryshime të paruajtura. Të dalësh?"))return;await auth.signOut();setAdmin(false)};
