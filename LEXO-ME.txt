@@ -1,0 +1,32 @@
+NITAJ-SH NË GITHUB PAGES (FALAS)
+
+PJESA 1 – PUBLIKIMI (një herë)
+1. Hapni github.com dhe krijoni llogari falas (nëse nuk keni).
+2. Krijoni repo të re: shtypni "+" > New repository.
+   Emri: nitaj-sh   |  zgjidhni PUBLIC  |  shtypni "Create repository".
+3. Shtypni "uploading an existing file" dhe tërhiqni (drag) TË GJITHA skedarët e këtij zip-i
+   (index.html, data.json, sw.js, manifest.webmanifest, 3 ikonat PNG dhe dosjen "img").
+   Pastaj "Commit changes".
+4. Settings > Pages > Source: "Deploy from a branch" > Branch: main, folder: / (root) > Save.
+5. Pas 1-2 minutash faqja del në:  https://PERDORUESI.github.io/nitaj-sh/
+   (PERDORUESI = emri juaj në GitHub). Ky është linku për QR kodin.
+
+PJESA 2 – ÇELËSI I ADMINISTRATORIT (vetëm ju)
+1. GitHub > foto profili > Settings > Developer settings > Personal access tokens >
+   Fine-grained tokens > Generate new token.
+2. Emri: nitaj-admin | Expiration: 1 vit | Repository access: "Only select repositories" > nitaj-sh
+3. Permissions > Repository permissions > "Contents": Read and write. Pastaj Generate token.
+4. KOPJONI çelësin (fillon me github_pat_...) dhe ruajeni diku të sigurt. Shfaqet vetëm një herë.
+
+PJESA 3 – NDRYSHIMI I ÇMIMEVE
+1. Hapni faqen në telefon, poshtë shtypni "Administrator".
+2. Shkruani repo: PERDORUESI/nitaj-sh dhe ngjitni çelësin. Hyni.
+3. Ndryshoni çmimet/punët/numrin, pastaj shtypni "💾 Ruaj ndryshimet".
+   Klientët e shohin ndryshimin pas rreth 1 minute.
+4. FOTO: shtypni "📷 Shto foto" (zgjidhni një ose disa nga galeria e telefonit), vendosni kategorinë
+   dhe përshkrimin – ngarkohen dhe ruhen vetë. Mbi çdo foto ka ✏️ (ndrysho përshkrimin) dhe 🗑️ (fshij);
+   pas fshirjes shtypni "💾 Ruaj ndryshimet".
+Çelësi ruhet vetëm në telefonin tuaj. Klientët nuk kanë asnjë mënyrë të ndryshojnë gjë.
+Pas 1 viti çelësi skadon: krijoni një të ri (Pjesa 2) dhe hyni përsëri.
+
+APP NË TELEFON: Android Chrome ⋮ > Install app | iPhone Safari Share > Add to Home Screen.

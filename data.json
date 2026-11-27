@@ -1,0 +1,166 @@
+{
+ "phone": "044 706 921",
+ "works": [
+  {
+   "id": 1,
+   "i": "💧",
+   "n": "Ulluqe të bardha / ngjyrë",
+   "d": "Montim ulluqesh me kllapa dhe lidhje të sigurta.",
+   "p": 8,
+   "u": "€ / m"
+  },
+  {
+   "id": 2,
+   "i": "🔽",
+   "n": "Tub shkarkimi (zbritës)",
+   "d": "Tuba shkarkimi me kthesa dhe mbajtëse.",
+   "p": 7,
+   "u": "€ / m"
+  },
+  {
+   "id": 3,
+   "i": "🏠",
+   "n": "Llamarinë çatie (faltz / trapez)",
+   "d": "Mbulim i çative me llamarinë cilësore.",
+   "p": 12,
+   "u": "€ / m²"
+  },
+  {
+   "id": 4,
+   "i": "🧱",
+   "n": "Sokël llamarine",
+   "d": "Mbrojtje e bazës së fasadës nga lagështia.",
+   "p": 6,
+   "u": "€ / m"
+  },
+  {
+   "id": 5,
+   "i": "🔲",
+   "n": "Mbulesë parapeti / mure",
+   "d": "Llamarinë mbulese për parapete dhe mure.",
+   "p": 15,
+   "u": "€ / m"
+  },
+  {
+   "id": 6,
+   "i": "🔥",
+   "n": "Oxhak inox + kapak",
+   "d": "Tub inox, mbajtëse dhe kapak kundër shiut.",
+   "p": 40,
+   "u": "€ / copë"
+  },
+  {
+   "id": 7,
+   "i": "🏢",
+   "n": "Fasadë me panel",
+   "d": "Montim panelesh për fasada dhe objekte.",
+   "p": 25,
+   "u": "€ / m²"
+  },
+  {
+   "id": 8,
+   "i": "⛺",
+   "n": "Mbulesë kulmi / vend i mbuluar",
+   "d": "Çati e vogël për hyrje, tarracë ose verandë.",
+   "p": 14,
+   "u": "€ / m²"
+  }
+ ],
+ "photos": [
+  {
+   "f": "p03.jpg",
+   "t": "Fasadë me panel dhe dritare",
+   "c": "Fasada"
+  },
+  {
+   "f": "p15.jpg",
+   "t": "Fasadë servisi me panele",
+   "c": "Fasada"
+  },
+  {
+   "f": "p05.jpg",
+   "t": "Çati llamarine mbi hyrje",
+   "c": "Çati"
+  },
+  {
+   "f": "p06.jpg",
+   "t": "Çati llamarine – pamje nate",
+   "c": "Çati"
+  },
+  {
+   "f": "p09.jpg",
+   "t": "Skaj i rrumbullakët i çatisë",
+   "c": "Çati"
+  },
+  {
+   "f": "p12.jpg",
+   "t": "Montim çatie në mal",
+   "c": "Çati"
+  },
+  {
+   "f": "p13.jpg",
+   "t": "Kreshta e çatisë",
+   "c": "Çati"
+  },
+  {
+   "f": "p16.jpg",
+   "t": "Çati kabine druri",
+   "c": "Çati"
+  },
+  {
+   "f": "p17.jpg",
+   "t": "Çati kabine druri",
+   "c": "Çati"
+  },
+  {
+   "f": "p18.jpg",
+   "t": "Çati llamarine e zezë",
+   "c": "Çati"
+  },
+  {
+   "f": "p19.jpg",
+   "t": "Çati llamarine e zezë",
+   "c": "Çati"
+  },
+  {
+   "f": "p10.jpg",
+   "t": "Ulluk i zi me kllapa",
+   "c": "Ulluqe"
+  },
+  {
+   "f": "p11.jpg",
+   "t": "Mbulesë oxhaku nga llamarina",
+   "c": "Parapet & mbulesa"
+  },
+  {
+   "f": "p08.jpg",
+   "t": "Mbulesë parapeti",
+   "c": "Parapet & mbulesa"
+  },
+  {
+   "f": "p14.jpg",
+   "t": "Mbulesë muri / parapeti",
+   "c": "Parapet & mbulesa"
+  },
+  {
+   "f": "p01.jpg",
+   "t": "Sokël llamarine",
+   "c": "Soklë"
+  },
+  {
+   "f": "p02.jpg",
+   "t": "Sokël i harkuar",
+   "c": "Soklë"
+  },
+  {
+   "f": "p04.jpg",
+   "t": "Oxhak inox në kabinë",
+   "c": "Oxhaqe"
+  },
+  {
+   "f": "p07.jpg",
+   "t": "Kapakë oxhaku inox",
+   "c": "Oxhaqe"
+  }
+ ]
+}

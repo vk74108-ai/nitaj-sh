@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Llamarinë punues NITAJ-SH</title>
+<meta name="theme-color" content="#070c16">
+<meta name="description" content="Ulluqe, llamarinë çatie, soklë, oxhaqe dhe fasada. Thirr: 044 706 921">
+<meta property="og:title" content="Llamarinë punues NITAJ-SH"><meta property="og:image" content="img/p20.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nitaj-SH">
+<style>
+
+:root{--bg:#070c16;--card:rgba(18,27,46,.82);--line:rgba(120,150,210,.22);--blue:#3b82f6;--blue2:#1d4ed8;--txt:#f1f5fb;--mut:#a3b1cc;--gold:#fbbf24}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);line-height:1.5;padding-bottom:84px;background:var(--bg);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url(img/p12.jpg) center/cover no-repeat;filter:blur(3px) saturate(.8)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,12,22,.86),rgba(8,16,34,.93) 55%,rgba(7,12,22,.97)),repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 2px,transparent 2px 14px)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:30;background:rgba(7,12,22,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;height:60px}
+.logo{font-weight:900;font-size:21px;letter-spacing:.5px}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:6px;font-size:14px}
+nav a{padding:7px 12px;border-radius:99px;color:var(--mut)}
+nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 6px 18px rgba(37,99,235,.35)}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--txt);box-shadow:none}
+.btn.sm{padding:8px 13px;font-size:13px;border-radius:9px}
+.btn.red{background:#dc2626;box-shadow:none}
+.hero{padding:30px 0 10px}
+.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:center}
+.pill{display:inline-block;font-size:12px;letter-spacing:2px;color:var(--gold);border:1px solid rgba(251,191,36,.4);padding:5px 12px;border-radius:99px;margin-bottom:14px}
+.hero h1{font-size:clamp(32px,6.5vw,56px);line-height:1.04;font-weight:900}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#60a5fa,#3b82f6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);margin:14px 0 22px;max-width:46ch;font-size:16px}
+.hero img{border-radius:18px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;font-size:13px;color:var(--mut)}
+.feat b{display:block;font-size:22px;margin-bottom:2px}
+section{padding:30px 0}
+.h{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.h i{font-style:normal;font-size:24px}
+h2{font-size:26px}
+.sub{color:var(--mut);margin-bottom:16px;font-size:14px}
+.plist{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px;backdrop-filter:blur(6px);display:grid;grid-template-columns:1fr 1fr;gap:0 6px}
+.row{display:flex;align-items:center;gap:12px;padding:13px 12px;border-bottom:1px dashed var(--line)}
+.row .ic{font-size:24px;width:42px;height:42px;flex:none;display:grid;place-items:center;background:rgba(59,130,246,.15);border-radius:12px}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:15px}
+.row .t span{display:block;color:var(--mut);font-size:12px;line-height:1.3}
+.row .pr{flex:none;text-align:right;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.35);color:var(--gold);padding:6px 10px;border-radius:10px;font-weight:800;font-size:18px;line-height:1.1}
+.row .pr small{display:block;font-size:11px;font-weight:600;color:#e6c46a}
+.row.ed{flex-wrap:wrap;background:rgba(255,255,255,.03)}
+.row.ed input{background:#0b1322;border:1px solid var(--line);border-radius:8px;color:#fff;padding:8px;font:inherit;font-size:14px;min-width:0}
+.row.ed .l1{flex:1 1 100%;display:flex;gap:6px}
+.row.ed .l2{flex:1 1 100%;display:flex;gap:6px}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+.adminbar{display:none;background:#1c2a10;border-bottom:1px solid #3d5a1c;padding:8px 0;font-size:14px}
+body.admin .adminbar{display:block}
+.adminbar .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+body.admin .hide-admin{display:none}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:none}
+.chip{flex:none;background:var(--card);border:1px solid var(--line);color:var(--mut);padding:8px 15px;border-radius:99px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.gal figure{aspect-ratio:1/1;border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 8px;font-size:12px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.contact{background:linear-gradient(135deg,rgba(29,78,216,.35),rgba(18,27,46,.85));border:1px solid var(--line);border-radius:20px;padding:28px 18px;text-align:center}
+.contact .num{font-size:clamp(32px,8vw,50px);font-weight:900;margin:6px 0 16px}
+.contact .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:20px 16px}
+footer a{text-decoration:underline;cursor:pointer}
+.callfab{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;gap:8px;max-width:520px;margin:0 auto}
+.callfab .btn{flex:1;padding:15px;font-size:16px;box-shadow:0 10px 28px rgba(0,0,0,.55)}
+.callfab .wa{background:#16a34a}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;padding:10px}
+.lb.on{display:flex}
+.lb img{max-height:82vh;max-width:100%;border-radius:8px}
+.lb p{margin-top:10px;color:#ccd6ee;font-size:14px}
+.lb button{position:absolute;background:rgba(255,255,255,.12);border:0;color:#fff;font-size:26px;width:46px;height:46px;border-radius:50%;cursor:pointer}
+.lb .x{top:12px;right:12px}.lb .pv{left:10px;top:50%}.lb .nx{right:10px;top:50%}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:70;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:#121b2e;border:1px solid var(--line);border-radius:14px;padding:20px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:10px}
+.field{width:100%;background:#0b1322;border:1px solid var(--line);border-radius:8px;color:#fff;padding:10px;font:inherit}
+.err{color:#f87171;font-size:13px;min-height:16px}
+@media(max-width:760px){.hero .grid{grid-template-columns:1fr}nav{display:none}.plist{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,1fr)}.hero img{order:-1}}
+.pa{position:absolute;top:6px;right:6px;display:none;gap:6px;z-index:2}
+body.admin .pa{display:flex}
+.pa button{border:0;background:rgba(0,0,0,.7);color:#fff;border-radius:8px;width:38px;height:38px;font-size:17px;cursor:pointer}
+body.admin .gal figure{cursor:default}
+</style>
+</head>
+<body>
+
+<div class="adminbar"><div class="wrap">
+  <span>🔧 <b>Administrator</b> <span id="saveSt" style="margin-left:8px"></span></span>
+  <span style="display:flex;gap:6px;flex-wrap:wrap">
+    <button class="btn sm" id="saveBtn">💾 Ruaj ndryshimet</button>
+    <button class="btn sm ghost" id="addWork">+ Shto punë</button>
+    <button class="btn sm ghost" id="addPhoto">📷 Shto foto</button><input type="file" id="fileIn" accept="image/*" multiple hidden>
+    <button class="btn sm ghost" id="editPhone">Ndrysho numrin</button>
+    <button class="btn sm ghost" id="resetData">Rikthe fillestaret</button>
+    <button class="btn sm red" id="logout">Dil</button>
+  </span>
+</div></div>
+
+<header><div class="wrap bar">
+  <div class="logo">NITAJ<span>-SH</span></div>
+  <nav><a href="#punet">Punët & Çmimet</a><a href="#foto">Foto nga punimet</a><a href="#kontakti">Kontakti</a></nav>
+  <a class="btn sm" id="topCall" href="tel:+38344706921">📞 Thirr</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+ <div class="grid">
+  <div>
+    <span class="pill">CILËSI · BESIM · GARANCI</span>
+    <h1>Llamarinë punues <em>NITAJ-SH</em></h1>
+    <p>Ulluqe, çati, fasada, soklë, oxhaqe dhe mbulesa parapeti. Zbatim i sigurt dhe i afatgjatë, me garanci për cilësi.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn phoneLink" href="tel:+38344706921">📞 Thirr mjeshtrin</a>
+      <a class="btn ghost" href="#punet">Shiko çmimet</a>
+    </div>
+  </div>
+  <img src="img/p20.jpg" alt="NITAJ-SH">
+ </div>
+ <div class="feats"><div class="feat"><b>🛡️</b>Zbatim i sigurt</div><div class="feat"><b>✅</b>Punime cilësore</div><div class="feat"><b>🤝</b>Me përkushtim</div></div>
+</div></section>
+
+<section id="punet"><div class="wrap">
+  <div class="h"><i>💰</i><h2>Çmimet e punëve</h2></div>
+  <p class="sub">Çmime orientuese, mund të ndryshojnë sipas objektit.</p>
+  <div class="plist" id="works"></div>
+</div></section>
+
+<section id="foto"><div class="wrap">
+  <div class="h"><i>📸</i><h2>Foto nga punimet</h2></div>
+  <p class="sub">Disa nga punët tona të realizuara. Prek foton për ta zmadhuar.</p>
+  <div class="filters" id="filters"></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="kontakti"><div class="wrap">
+  <div class="contact">
+    <h2>📞 Na kontaktoni direkt</h2>
+    <p class="sub">Thirrni mjeshtrin për matje, këshillë dhe ofertë.</p>
+    <div class="num phoneTxt">044 706 921</div>
+    <div class="acts">
+      <a class="btn phoneLink" href="tel:+38344706921">📞 Thirr tani</a>
+      <a class="btn wa waLink" style="background:#16a34a" href="https://wa.me/38344706921">💬 WhatsApp</a>
+    </div>
+    <p class="note">Nëse butoni nuk hap thirrjen në pajisjen tuaj, thjesht formoni numrin më sipër.</p>
+  </div>
+</div></section>
+
+<footer>© <span id="yr"></span> Llamarinë punues NITAJ-SH · <a id="adminLink">Administrator</a></footer>
+
+<div class="callfab hide-admin">
+  <a class="btn phoneLink" href="tel:+38344706921">📞 Thirr: <span class="phoneTxt">044 706 921</span></a>
+  <a class="btn wa waLink" href="https://wa.me/38344706921" style="flex:.45">💬</a>
+</div>
+
+<div class="lb" id="lb"><button class="x" id="lbx">×</button><button class="pv" id="lbp">‹</button><img id="lbi" alt=""><p id="lbc"></p><button class="nx" id="lbn">›</button></div>
+
+<div class="modal" id="loginM"><div class="box">
+  <h3>Hyrje administratori</h3>
+  <p style="font-size:12px;color:var(--mut)">Hyrje e mbrojtur për administrimin e faqes NITAJ-SH.</p>
+  
+  <input class="field" type="password" id="pw" placeholder="Fjalëkalimi i administratorit">
+  <div class="err" id="pwErr"></div>
+  <div style="display:flex;gap:8px"><button class="btn" id="pwOk" style="flex:1">Hyr</button><button class="btn ghost" id="pwNo">Anulo</button></div>
+</div></div>
+
+<script>
+const DEFAULTS={
+ phone:"044 706 921",
+ works:[
+  {id:1,i:"💧",n:"Ulluqe të bardha / ngjyrë",d:"Montim ulluqesh me kllapa dhe lidhje të sigurta.",p:8,u:"€ / m"},
+  {id:2,i:"🔽",n:"Tub shkarkimi (zbritës)",d:"Tuba shkarkimi me kthesa dhe mbajtëse.",p:7,u:"€ / m"},
+  {id:3,i:"🏠",n:"Llamarinë çatie (faltz / trapez)",d:"Mbulim i çative me llamarinë cilësore.",p:12,u:"€ / m²"},
+  {id:4,i:"🧱",n:"Sokël llamarine",d:"Mbrojtje e bazës së fasadës nga lagështia.",p:6,u:"€ / m"},
+  {id:5,i:"🔲",n:"Mbulesë parapeti / mure",d:"Llamarinë mbulese për parapete dhe mure.",p:15,u:"€ / m"},
+  {id:6,i:"🔥",n:"Oxhak inox + kapak",d:"Tub inox, mbajtëse dhe kapak kundër shiut.",p:40,u:"€ / copë"},
+  {id:7,i:"🏢",n:"Fasadë me panel",d:"Montim panelesh për fasada dhe objekte.",p:25,u:"€ / m²"},
+  {id:8,i:"⛺",n:"Mbulesë kulmi / vend i mbuluar",d:"Çati e vogël për hyrje, tarracë ose verandë.",p:14,u:"€ / m²"}
+ ]};
+const PHOTOS=[
+ ["p03","Fasadë me panel dhe dritare","Fasada"],["p15","Fasadë servisi me panele","Fasada"],
+ ["p05","Çati llamarine mbi hyrje","Çati"],["p06","Çati llamarine – pamje nate","Çati"],
+ ["p09","Skaj i rrumbullakët i çatisë","Çati"],["p12","Montim çatie në mal","Çati"],
+ ["p13","Kreshta e çatisë","Çati"],["p16","Çati kabine druri","Çati"],["p17","Çati kabine druri","Çati"],
+ ["p18","Çati llamarine e zezë","Çati"],["p19","Çati llamarine e zezë","Çati"],
+ ["p10","Ulluk i zi me kllapa","Ulluqe"],["p11","Mbulesë oxhaku nga llamarina","Parapet & mbulesa"],
+ ["p08","Mbulesë parapeti","Parapet & mbulesa"],["p14","Mbulesë muri / parapeti","Parapet & mbulesa"],
+ ["p01","Sokël llamarine","Soklë"],["p02","Sokël i harkuar","Soklë"],
+ ["p04","Oxhak inox në kabinë","Oxhaqe"],["p07","Kapakë oxhaku inox","Oxhaqe"]
+];
+let data=JSON.parse(JSON.stringify(DEFAULTS)),dirty=false;
+const TK="nitaj_token",RK="nitaj_repo";
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+function guessRepo(){const h=location.hostname,p=location.pathname.split("/").filter(Boolean)[0]||"";
+ if(h.endsWith(".github.io"))return h.split(".")[0]+"/"+(p||h);return""}
+function gh(path,opt={}){return fetch("https://api.github.com/repos/"+lsGet(RK)+path,{...opt,headers:{"Authorization":"Bearer "+lsGet(TK),"Accept":"application/vnd.github+json","Content-Type":"application/json"}})}
+function setSt(t,c){const e=document.getElementById("saveSt");if(e){e.textContent=t;e.style.color=c||""}}
+function save(){dirty=true;setSt("● Ndryshime të paruajtura","#fcd34d")}
+async function pushData(){
+ setSt("Duke ruajtur…");
+ try{localStorage.setItem("nitaj_data",JSON.stringify(data));dirty=false;setSt("✔ Ndryshimet u ruajtën në këtë pajisje","#86efac");}
+ catch(e){setSt("Memoria është mbushur. Provoni foto më të vogla.","#fca5a5");}
+}
+async function purge(){
+ while(delQ.length){const path=delQ[0];
+  try{const g=await gh("/contents/"+path);if(g.status===200){const j=await g.json();await gh("/contents/"+path,{method:"DELETE",body:JSON.stringify({message:"Fshirje foto",sha:j.sha})})}}catch(e){break}
+  delQ.shift()}}
+function authFail(){setSt("Çelësi nuk është i vlefshëm","#fca5a5");alert("Çelësi (token) nuk lejohet ose ka skaduar. Hyni përsëri me një çelës të ri.");setAdmin(false)}
+async function load(){
+ try{const local=localStorage.getItem("nitaj_data");if(local){const d=JSON.parse(local);if(d&&Array.isArray(d.works))data=d;renderPhone();renderWorks();renderGal();return;}}catch(e){}
+ try{const r=await fetch("data.json?"+Date.now(),{cache:"no-store"});const d=await r.json();if(d&&Array.isArray(d.works)){data=d;if(!data.phone)data.phone=DEFAULTS.phone}}catch(e){}
+ renderPhone();renderWorks();
+ 
+}
+let admin=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function digits(p){let d=p.replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);else if(d.startsWith("0"))d="383"+d.slice(1);return d}
+function renderPhone(){
+ const d=digits(data.phone);
+ document.querySelectorAll(".phoneTxt").forEach(e=>e.textContent=data.phone);
+ document.querySelectorAll(".phoneLink,#topCall").forEach(e=>e.href="tel:+"+d);
+ document.querySelectorAll(".waLink").forEach(e=>e.href="https://wa.me/"+d);
+}
+function renderWorks(){
+ $("#works").innerHTML=data.works.map(w=>admin?`
+  <div class="row ed" data-id="${w.id}">
+   <div class="l1"><input data-f="i" value="${esc(w.i||"🔩")}" style="width:52px;text-align:center"><input data-f="n" value="${esc(w.n)}" style="flex:1"></div>
+   <div class="l2"><input data-f="d" value="${esc(w.d)}" style="flex:1"></div>
+   <div class="l2"><input data-f="p" type="number" min="0" step="0.5" value="${w.p}" style="width:90px"><input data-f="u" value="${esc(w.u)}" style="width:80px"><button class="btn sm red" data-del="${w.id}" style="margin-left:auto">Fshij</button></div>
+  </div>`:`
+  <div class="row"><div class="ic">${esc(w.i||"🔩")}</div>
+   <div class="t"><b>${esc(w.n)}</b><span>${esc(w.d)}</span></div>
+   <div class="pr">${esc(w.p)}<small>${esc(w.u)}</small></div></div>`).join("");
+}
+$("#works").addEventListener("input",e=>{
+ const c=e.target.closest(".row");if(!c||!e.target.dataset.f)return;
+ const w=data.works.find(x=>x.id==c.dataset.id);const f=e.target.dataset.f;
+ w[f]=f==="p"?(parseFloat(e.target.value)||0):e.target.value;save();});
+$("#works").addEventListener("click",e=>{
+ const id=e.target.dataset.del;if(!id)return;
+ if(!confirm("Të fshihet kjo punë?"))return;
+ data.works=data.works.filter(x=>x.id!=id);save();renderWorks();});
+$("#addWork").onclick=()=>{data.works.push({id:Date.now(),i:"🔩",n:"Punë e re",d:"Përshkrimi i punës",p:0,u:"€ / m"});save();renderWorks();};
+$("#editPhone").onclick=()=>{const v=prompt("Numri i ri i mjeshtrit:",data.phone);if(v&&v.trim()){data.phone=v.trim();save();renderPhone();renderWorks();}};
+$("#saveBtn").onclick=pushData;
+$("#resetData").onclick=()=>{if(confirm("Të rikthehen çmimet dhe punët fillestare?")){data=JSON.parse(JSON.stringify(DEFAULTS));delete data.photos;localStorage.removeItem("nitaj_data");save();renderGal();renderPhone();renderWorks();}};
+// auth
+function setAdmin(on){admin=on;document.body.classList.toggle("admin",on);renderWorks();renderGal();}
+$("#adminLink").onclick=()=>{if(admin)return;$("#pw").value="";$("#pwErr").textContent="";$("#loginM").classList.add("on");setTimeout(()=>$("#pw").focus(),50)};
+$("#pwNo").onclick=()=>$("#loginM").classList.remove("on");
+async function tryLogin(){
+ $("#pwErr").textContent="";
+ if($("#pw").value==="Nitaj 5252"){
+  $("#loginM").classList.remove("on");$("#pw").value="";setAdmin(true);scrollTo({top:0});
+ }else $("#pwErr").textContent="Fjalëkalimi është i pasaktë.";
+}
+$("#pwOk").onclick=tryLogin;$("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")tryLogin()});
+$("#logout").onclick=()=>{if(dirty&&!confirm("Ke ndryshime të paruajtura. Të dalësh?"))return;setAdmin(false)};
+// gallery
+let cat="Të gjitha",cur=[],idx=0,delQ=[];
+function photos(){return data.photos||PHOTOS.map(p=>({f:p[0]+".jpg",t:p[1],c:p[2]}))}
+function ensurePhotos(){if(!data.photos)data.photos=photos()}
+function renderGal(){
+ const all=photos();const cats=["Të gjitha",...new Set(all.map(p=>p.c))];
+ if(!cats.includes(cat))cat="Të gjitha";
+ $("#filters").innerHTML=cats.map(c=>`<span class="chip ${c===cat?"on":""}" data-c="${esc(c)}">${esc(c)}</span>`).join("");
+ cur=all.filter(p=>cat==="Të gjitha"||p.c===cat);
+ $("#gal").innerHTML=cur.map((p,i)=>`<figure data-i="${i}"><img loading="lazy" src="${p.src||("img/"+esc(p.f))}" alt="${esc(p.t)}"><figcaption>${esc(p.t)}</figcaption><div class="pa"><button data-ed="${i}">✏️</button><button data-rm="${i}">🗑️</button></div></figure>`).join("");
+}
+$("#filters").onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;renderGal()}};
+$("#gal").onclick=e=>{
+ const ed=e.target.dataset.ed,rm=e.target.dataset.rm;
+ if(ed!==undefined||rm!==undefined){e.stopPropagation();ensurePhotos();
+  const f=cur[+(ed!==undefined?ed:rm)].f,p=data.photos.find(x=>x.f===f);if(!p)return;
+  if(rm!==undefined){if(!confirm("Të fshihet kjo foto?"))return;data.photos=data.photos.filter(x=>x!==p);delQ.push("img/"+p.f);renderGal();save();return}
+  const t=prompt("Përshkrimi i fotos:",p.t);if(t===null)return;const c=prompt("Kategoria:",p.c);if(c===null)return;
+  p.t=t;p.c=c||p.c;renderGal();save();return}
+ if(admin)return;
+ const f=e.target.closest("figure");if(f)openLb(+f.dataset.i)};
+async function resizeImg(file){
+ const bm=await createImageBitmap(file,{imageOrientation:"from-image"});
+ const sc=Math.min(1,1400/Math.max(bm.width,bm.height));
+ const c=document.createElement("canvas");c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);
+ c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+ const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.82));
+ return await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result.split(",")[1]);fr.readAsDataURL(blob)})}
+$("#addPhoto").onclick=()=>$("#fileIn").click();
+$("#fileIn").onchange=async e=>{
+ const files=[...e.target.files];e.target.value="";if(!files.length)return;
+ const c=prompt("Kategoria (p.sh. Çati, Ulluqe, Fasada, Soklë):",cat!=="Të gjitha"?cat:"Të tjera");if(c===null)return;
+ const t=prompt("Përshkrimi i fotos:","Punim i ri");if(t===null)return;
+ ensurePhotos();let ok=0;
+ for(const f of files){
+  setSt("Duke përpunuar foto "+(ok+1)+"/"+files.length+"…");
+  try{const b64=await resizeImg(f);const name="foto-"+Date.now()+"-"+Math.random().toString(36).slice(2,5)+".jpg";
+   data.photos.unshift({f:name,src:"data:image/jpeg;base64,"+b64,t:t,c:c||"Të tjera"});ok++;
+  }catch(err){setSt("Foto nuk u përpunua","#fca5a5");break}}
+ if(ok){cat="Të gjitha";renderGal();await pushData()}};
+function openLb(i){idx=(i+cur.length)%cur.length;const p=cur[idx];$("#lbi").src=p.src||("img/"+p.f);$("#lbc").textContent=p.t;$("#lb").classList.add("on")}
+$("#lbx").onclick=()=>$("#lb").classList.remove("on");
+$("#lbp").onclick=()=>openLb(idx-1);$("#lbn").onclick=()=>openLb(idx+1);
+$("#lb").onclick=e=>{if(e.target.id==="lb")$("#lb").classList.remove("on")};
+document.addEventListener("keydown",e=>{if(!$("#lb").classList.contains("on"))return;if(e.key==="Escape")$("#lb").classList.remove("on");if(e.key==="ArrowLeft")openLb(idx-1);if(e.key==="ArrowRight")openLb(idx+1)});
+let sx=0;$("#lb").addEventListener("touchstart",e=>sx=e.touches[0].clientX);
+$("#lb").addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)openLb(idx+(d<0?1:-1))});
+$("#yr").textContent=new Date().getFullYear();
+renderPhone();renderWorks();renderGal();load();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
