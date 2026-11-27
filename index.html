@@ -179,7 +179,22 @@ body.admin .gal figure{cursor:default}
   <div style="display:flex;gap:8px"><button class="btn" id="pwOk" style="flex:1">Hyr</button><button class="btn ghost" id="pwNo">Anulo</button></div>
 </div></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
+const firebaseConfig={
+ apiKey:"AIzaSyCZLvmejlygQ4ZN4Ze73aYhLpZ0-RFBuZ0",
+ authDomain:"nitaj-sh.firebaseapp.com",
+ databaseURL:"https://nitaj-sh-default-rtdb.firebaseio.com",
+ projectId:"nitaj-sh",
+ messagingSenderId:"766587662763",
+ appId:"1:766587662763:web:cdd5fa99c5ad4c253ee2ee",
+ measurementId:"G-JJEDQ3QHLY"
+};
+firebase.initializeApp(firebaseConfig);
+const db=firebase.database(), auth=firebase.auth();
+const DATA_REF=db.ref('siteData');
 const DEFAULTS={
  phone:"044 706 921",
  works:[
@@ -213,9 +228,10 @@ function gh(path,opt={}){return fetch("https://api.github.com/repos/"+lsGet(RK)+
 function setSt(t,c){const e=document.getElementById("saveSt");if(e){e.textContent=t;e.style.color=c||""}}
 function save(){dirty=true;setSt("● Ndryshime të paruajtura","#fcd34d")}
 async function pushData(){
- setSt("Duke ruajtur…");
- try{localStorage.setItem("nitaj_data",JSON.stringify(data));dirty=false;setSt("✔ Ndryshimet u ruajtën në këtë pajisje","#86efac");}
- catch(e){setSt("Memoria është mbushur. Provoni foto më të vogla.","#fca5a5");}
+ if(!admin||!auth.currentUser){setSt("Duhet hyrje administratori","#fca5a5");return;}
+ setSt("Duke ruajtur online…");
+ try{await DATA_REF.set(data);localStorage.setItem("nitaj_data",JSON.stringify(data));dirty=false;setSt("✔ Ruajtur online – ndryshimet shpërndahen","#86efac");}
+ catch(e){setSt("Gabim në ruajtjen online: "+(e.message||e),"#fca5a5");}
 }
 async function purge(){
  while(delQ.length){const path=delQ[0];
@@ -223,11 +239,14 @@ async function purge(){
   delQ.shift()}}
 function authFail(){setSt("Çelësi nuk është i vlefshëm","#fca5a5");alert("Çelësi (token) nuk lejohet ose ka skaduar. Hyni përsëri me një çelës të ri.");setAdmin(false)}
 async function load(){
- try{const local=localStorage.getItem("nitaj_data");if(local){const d=JSON.parse(local);if(d&&Array.isArray(d.works))data=d;renderPhone();renderWorks();renderGal();return;}}catch(e){}
- try{const r=await fetch("data.json?"+Date.now(),{cache:"no-store"});const d=await r.json();if(d&&Array.isArray(d.works)){data=d;if(!data.phone)data.phone=DEFAULTS.phone}}catch(e){}
- renderPhone();renderWorks();
- 
+ // Load shared data from Firebase; fall back to the packaged defaults if offline.
+ try{const snap=await DATA_REF.once('value');const d=snap.val();if(d&&Array.isArray(d.works)){data=d;if(!data.phone)data.phone=DEFAULTS.phone;}
+ else {data=JSON.parse(JSON.stringify(DEFAULTS)); if(d===null) await DATA_REF.set(data);}}
+ catch(e){console.warn("Firebase read failed; using local/default data",e);try{const local=localStorage.getItem("nitaj_data");if(local){const d=JSON.parse(local);if(d&&Array.isArray(d.works))data=d;}}catch(_){} }
+ renderPhone();renderWorks();renderGal();
 }
+// Realtime listener: updates all visitor devices whenever the shared data changes.
+DATA_REF.on('value',snap=>{const d=snap.val();if(d&&Array.isArray(d.works)){data=d;renderPhone();renderWorks();renderGal();}});
 let admin=false;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -260,19 +279,20 @@ $("#works").addEventListener("click",e=>{
 $("#addWork").onclick=()=>{data.works.push({id:Date.now(),i:"🔩",n:"Punë e re",d:"Përshkrimi i punës",p:0,u:"€ / m"});save();renderWorks();};
 $("#editPhone").onclick=()=>{const v=prompt("Numri i ri i mjeshtrit:",data.phone);if(v&&v.trim()){data.phone=v.trim();save();renderPhone();renderWorks();}};
 $("#saveBtn").onclick=pushData;
-$("#resetData").onclick=()=>{if(confirm("Të rikthehen çmimet dhe punët fillestare?")){data=JSON.parse(JSON.stringify(DEFAULTS));delete data.photos;localStorage.removeItem("nitaj_data");save();renderGal();renderPhone();renderWorks();}};
+$("#resetData").onclick=()=>{if(confirm("Të rikthehen çmimet dhe punët fillestare?")){data=JSON.parse(JSON.stringify(DEFAULTS));delete data.photos;save();renderGal();renderPhone();renderWorks();}};
 // auth
 function setAdmin(on){admin=on;document.body.classList.toggle("admin",on);renderWorks();renderGal();}
 $("#adminLink").onclick=()=>{if(admin)return;$("#pw").value="";$("#pwErr").textContent="";$("#loginM").classList.add("on");setTimeout(()=>$("#pw").focus(),50)};
 $("#pwNo").onclick=()=>$("#loginM").classList.remove("on");
 async function tryLogin(){
  $("#pwErr").textContent="";
- if($("#pw").value==="Nitaj 5252"){
-  $("#loginM").classList.remove("on");$("#pw").value="";setAdmin(true);scrollTo({top:0});
- }else $("#pwErr").textContent="Fjalëkalimi është i pasaktë.";
+ try{await auth.signInWithEmailAndPassword("admin@nitaj-sh.com",$("#pw").value);
+  $("#loginM").classList.remove("on");$("#pw").value="";setAdmin(true);scrollTo({top:0});setSt("Administrator i kyçur","#86efac");
+ }catch(e){$("#pwErr").textContent="Hyrja dështoi. Kontrollo emailin/fjalëkalimin.";}
 }
 $("#pwOk").onclick=tryLogin;$("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")tryLogin()});
-$("#logout").onclick=()=>{if(dirty&&!confirm("Ke ndryshime të paruajtura. Të dalësh?"))return;setAdmin(false)};
+$("#logout").onclick=async()=>{if(dirty&&!confirm("Ke ndryshime të paruajtura. Të dalësh?"))return;await auth.signOut();setAdmin(false)};
+auth.onAuthStateChanged(u=>{if(!u)setAdmin(false);});
 // gallery
 let cat="Të gjitha",cur=[],idx=0,delQ=[];
 function photos(){return data.photos||PHOTOS.map(p=>({f:p[0]+".jpg",t:p[1],c:p[2]}))}
@@ -289,7 +309,7 @@ $("#gal").onclick=e=>{
  const ed=e.target.dataset.ed,rm=e.target.dataset.rm;
  if(ed!==undefined||rm!==undefined){e.stopPropagation();ensurePhotos();
   const f=cur[+(ed!==undefined?ed:rm)].f,p=data.photos.find(x=>x.f===f);if(!p)return;
-  if(rm!==undefined){if(!confirm("Të fshihet kjo foto?"))return;data.photos=data.photos.filter(x=>x!==p);delQ.push("img/"+p.f);renderGal();save();return}
+  if(rm!==undefined){if(!confirm("Të fshihet kjo foto?"))return;data.photos=data.photos.filter(x=>x!==p);renderGal();save();return}
   const t=prompt("Përshkrimi i fotos:",p.t);if(t===null)return;const c=prompt("Kategoria:",p.c);if(c===null)return;
   p.t=t;p.c=c||p.c;renderGal();save();return}
  if(admin)return;
