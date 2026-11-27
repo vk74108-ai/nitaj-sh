@@ -184,7 +184,7 @@ body.admin .gal figure{cursor:default}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 const firebaseConfig={
- apiKey:"AIzaSyCZLvmejlygQ4ZN4Ze73aYhLpZ0-RFBuZ0",
+ apiKey:"AIzaSyCZLvmejlYgQ4ZN4Ze73aYhLpZO-RFBuZ0",
  authDomain:"nitaj-sh.firebaseapp.com",
  databaseURL:"https://nitaj-sh-default-rtdb.firebaseio.com",
  projectId:"nitaj-sh",
@@ -286,16 +286,20 @@ $("#adminLink").onclick=()=>{if(admin)return;$("#pw").value="";$("#pwErr").textC
 $("#pwNo").onclick=()=>$("#loginM").classList.remove("on");
 async function tryLogin(){
  $("#pwErr").textContent="";
- const entered=$("#pw").value;
- if(entered!=="Nitaj 5252"){$("#pwErr").textContent="Fjalëkalimi është i pasaktë.";return;}
- try{
-  try{await auth.signInWithEmailAndPassword("admin@nitaj-sh.com",entered);}
-  catch(e){
-   if(e.code==="auth/user-not-found") await auth.createUserWithEmailAndPassword("admin@nitaj-sh.com",entered);
-   else throw e;
-  }
+ try{await auth.signInWithEmailAndPassword("admin@nitaj-sh.com",$("#pw").value);
   $("#loginM").classList.remove("on");$("#pw").value="";setAdmin(true);scrollTo({top:0});setSt("Administrator i kyçur","#86efac");
- }catch(e){console.error(e);$("#pwErr").textContent="Firebase nuk e pranoi hyrjen. Kontrollo Email/Password dhe përdoruesin admin në Firebase.";}
+ }catch(e){
+  const m={
+   "auth/invalid-credential":"Emaili ose fjalëkalimi nuk është i saktë.",
+   "auth/invalid-email":"Emaili nuk është në format të saktë.",
+   "auth/user-disabled":"Kjo llogari është çaktivizuar.",
+   "auth/too-many-requests":"Shumë tentativa. Provo përsëri më vonë.",
+   "auth/network-request-failed":"Gabim rrjeti. Kontrollo internetin.",
+   "auth/api-key-not-valid":"Firebase API Key nuk është valid. Kontrollo konfigurimin Firebase.",
+   "auth/operation-not-allowed":"Email/Password nuk është aktiv në Firebase."
+  };
+  $("#pwErr").textContent=m[e.code]||("Hyrja dështoi ("+(e.code||"gabim")+").");
+ }
 }
 $("#pwOk").onclick=tryLogin;$("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")tryLogin()});
 $("#logout").onclick=async()=>{if(dirty&&!confirm("Ke ndryshime të paruajtura. Të dalësh?"))return;await auth.signOut();setAdmin(false)};
